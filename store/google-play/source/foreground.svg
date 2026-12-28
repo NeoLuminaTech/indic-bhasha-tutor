@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#fff9dc"/><stop offset="1" stop-color="#ffe89a"/></linearGradient>
+<linearGradient id="indigo" x2=".2" y2="1"><stop stop-color="#645aff"/><stop offset="1" stop-color="#3424b7"/></linearGradient>
+<linearGradient id="mint" x2=".2" y2="1"><stop stop-color="#cfffe5"/><stop offset="1" stop-color="#82ebcd"/></linearGradient>
+<linearGradient id="jade" x2=".4" y2="1"><stop stop-color="#16cbbb"/><stop offset="1" stop-color="#008b88"/></linearGradient>
+</defs><g transform="translate(205 230) scale(3.6)"><g>
+<path d="M78 40C66 22 47 31 44 8Q78 0 85 33Q94 5 119 16Q114 39 86 43Z" fill="#008e79"/>
+<circle cx="85" cy="81" r="54" fill="url(#indigo)"/>
+<circle cx="62" cy="72" r="23.3" fill="#fffef7"/><circle cx="65" cy="74" r="10.6" fill="#131636"/><circle cx="62" cy="70" r="3.3" fill="white"/><circle cx="108" cy="72" r="23.3" fill="#fffef7"/><circle cx="105" cy="74" r="10.6" fill="#131636"/><circle cx="102" cy="70" r="3.3" fill="white"/>
+<path d="M75 88 Q85 81 95 88 L85 100Z" fill="#ffb824"/>
+<path d="M14 101 Q54 97 85 116 Q116 97 156 101 L146 134 Q110 131 85 147 Q60 131 24 134Z" fill="#075664"/>
+<path d="M19 95 Q54 88 85 111 Q116 88 151 95L143 122H27Z" fill="#fff8de"/>
+<path d="M13 101 Q52 99 85 116 V143 Q56 127 24 129Z" fill="url(#jade)"/>
+<path d="M157 101 Q118 99 85 116 V143 Q114 127 146 129Z" fill="#009990"/>
+<path d="M27 104 Q11 103 17 117 Q20 125 34 119 Q43 108 27 104 M143 104 Q159 103 153 117 Q150 125 136 119 Q127 108 143 104" fill="#4336cc"/>
+</g></g></svg>

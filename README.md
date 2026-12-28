@@ -34,3 +34,7 @@ Run `node scripts/notices.mjs` after installation to refresh the [draft npm noti
 ## Android release
 
 See [Google Play deployment](docs/google-play.md) for upload key setup, signed AAB generation, validation, draft uploads and explicit production rollout. Run `npm run play -- --help` for commands.
+
+## Google Play listing
+
+[Store artwork, English and Tamil copy, screenshot order and publishing checklist](store/google-play/README.md)
