@@ -1,0 +1,32 @@
+appId: com.indicbhasha.tutor
+---
+- launchApp:
+    clearState: true
+- tapOn: "Continue as guest"
+- tapOn: "English"
+- tapOn: "I'm new to Tamil"
+- tapOn: "5 minutes"
+- tapOn: "Continue"
+- scrollUntilVisible:
+    element: "Find the vowel"
+- tapOn: "Find the vowel"
+- tapOn: "அ"
+- assertVisible: ".*Well done.*"
+- tapOn: "Done"
+- tapOn: "Learn"
+- tapOn: "அ.*அம்மா.*"
+- scrollUntilVisible:
+    element: "Build the word"
+- tapOn: "Build the word"
+- tapOn: "அ"
+- tapOn: "ம்"
+- tapOn: "மா"
+- tapOn: "Check spelling"
+- tapOn: "Done"
+- tapOn: "Profile"
+- assertVisible: "30 XP.*"
+- stopApp
+- launchApp
+- tapOn: "Continue as Guest"
+- tapOn: "Profile"
+- assertVisible: "30 XP.*"
