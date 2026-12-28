@@ -38,3 +38,5 @@ See [Google Play deployment](docs/google-play.md) for upload key setup, signed A
 ## Google Play listing
 
 [Store artwork, English and Tamil copy, screenshot order and publishing checklist](store/google-play/README.md)
+
+[Privacy policy](https://nltsravi.github.io/indic-bhasha-tutor/privacy/) · Published from `store/google-play/public` using `git subtree push --prefix=store/google-play/public origin gh-pages` after committing changes.

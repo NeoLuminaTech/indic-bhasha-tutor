@@ -18,8 +18,8 @@
 | Access | Guest access to all current lessons. No login or reviewer credentials required. |
 | Ads and purchases | No ads or purchases implemented in the reviewed app code. Recheck the final build and all SDKs. |
 | Review instructions | Continue as guest → English → I'm new to Tamil → 5 minutes → Continue. Open Learn to select any vowel. |
-| Developer identity and support | Use the verified Play account name and a monitored public support email. Add an official website and contact number where applicable. No publisher details were supplied. |
-| Privacy | Publish the finalized policy at an accessible public URL and link it in the app. See privacy-draft.md. |
+| Developer identity and support | Use the verified Play account name and a monitored public support email. Add an official website and contact number where applicable. The publisher is Neolumina Technologies. The privacy contact is info@neolumina.in. |
+| Privacy | [Privacy policy](https://nltsravi.github.io/indic-bhasha-tutor/privacy/) · Use this URL in Play Console and link it in the app. |
 | Video | Optional for this phone app. Omit the field unless an accurate preview video is available. |
 
 ## Upload map
