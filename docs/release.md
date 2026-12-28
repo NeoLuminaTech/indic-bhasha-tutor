@@ -23,7 +23,7 @@ Treat this as a draft pending review of native dependencies, backups and device 
 ## Verification and deployment
 
 - [x] Domain and SQLite checks run through npm run check. Node SQLite exercises migrations and transaction rollback with the same SQL as the app.
-- [ ] Confirm native app build and launch on both platforms. CI produces internal Android artifacts and an unsigned iOS build. Generated debug signing is unsuitable for distribution.
+- [ ] Confirm native app build and launch on both platforms. CI produces internal Android artifacts and an unsigned iOS build. The CI AAB is unsigned. Follow [Google Play deployment](google-play.md) for upload signing and publishing.
 - [ ] Test fresh guest, profile switch, goals, every Tamil example, mistaken answers, retry, 480 maximum XP, app kill during a quiz, restart, bookmarks, export and deletion in airplane mode. Verify another profile remains unchanged.
 - [ ] Require licensed reference recordings, native speaker review, approved writing data and a validated production Core integration. See architecture.md. Keep multilingual expansion gated.
 - [ ] Resolve moderate npm audit results affecting minimatch via @expo/fingerprint and expo. Review transitive notices, licenses and platform dependencies. Generate final notices and SBOM from locked distribution builds.

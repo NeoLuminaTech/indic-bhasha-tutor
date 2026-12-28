@@ -30,3 +30,7 @@ See the [product requirements](docs/product.md) for the complete roadmap and inv
 The macOS postinstall script applies a local Swift 6.2 compatibility edit to ExpoModulesJSI 58.0.24. It isolates two property encoders and their temporary storage helper on JavaScriptActor. This resolves a compiler diagnostic in Xcode 26.2. Review the public actor annotations with each upstream update and remove the patch when supported upstream. The script stops on a different package version. No Core code is modified.
 
 Run `node scripts/notices.mjs` after installation to refresh the [draft npm notices](docs/NOTICES.txt). The native license review remains open.
+
+## Android release
+
+See [Google Play deployment](docs/google-play.md) for upload key setup, signed AAB generation, validation, draft uploads and explicit production rollout. Run `npm run play -- --help` for commands.

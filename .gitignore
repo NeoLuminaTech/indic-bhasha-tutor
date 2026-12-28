@@ -64,3 +64,8 @@ Thumbs.db
 *.iml
 *.swp
 *.swo
+
+# Google Play publishing credentials
+play-service-account*.json
+*.pfx
+*.jceks

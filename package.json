@@ -28,17 +28,19 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
+    "google-auth-library": "^11.4.1",
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
   "scripts": {
-    "test": "node --import tsx --test tests/*.test.ts",
-    "check": "tsc --noEmit && prettier --check app src language-packs tests && npm test",
+    "test": "node --import tsx --test tests/*.test.ts tests/*.test.mjs",
+    "check": "tsc --noEmit && prettier --check app src language-packs tests scripts/play.mjs plugins && npm test",
     "start": "expo start --dev-client",
     "android": "expo run:android",
     "ios": "expo run:ios",
     "bundle": "expo export --platform android --platform ios",
-    "postinstall": "node scripts/swift-compat.mjs"
+    "postinstall": "node scripts/swift-compat.mjs",
+    "play": "node scripts/play.mjs"
   }
 }

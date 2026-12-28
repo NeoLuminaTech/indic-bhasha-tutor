@@ -1,4 +1,4 @@
-name: Verify Learn
+name: Verify Indic Bhasha Tutor
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -11,6 +11,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - run: npm ci
       - run: npm run check
       - run: npm run bundle
