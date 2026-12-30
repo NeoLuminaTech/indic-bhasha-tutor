@@ -3,7 +3,7 @@
     "name": "Indic Bhasha Tutor",
     "slug": "indic-bhasha-tutor",
     "scheme": "indicbhashatutor",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.indicbhasha.tutor",
@@ -24,7 +24,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/brand/foreground.png",
         "backgroundColor": "#a4f4d7"
-      }
+      },
+      "versionCode": 1
     },
     "plugins": [
       "expo-router",

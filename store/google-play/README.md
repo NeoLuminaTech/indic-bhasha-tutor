@@ -12,7 +12,7 @@
 | Suggested tag | Language learning, if offered in the Console |
 | Default listing | English (United States) · en-US |
 | Additional listing | Tamil (India) · ta-IN |
-| Release name | 0.1.0 – Tamil vowels |
+| Release name | 1.0.0 – Tamil vowels |
 | Version code | Use the unique positive code from the final signed AAB. Do not use a test build code. |
 | Pricing | Free is suggested for the current feature set. Confirm pricing and distribution countries with the publisher before submission. |
 | Access | Guest access to all current lessons. No login or reviewer credentials required. |

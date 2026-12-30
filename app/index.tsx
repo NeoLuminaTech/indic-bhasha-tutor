@@ -6,6 +6,7 @@ import {
   ScrollView,
   TextInput,
   Alert,
+  Linking,
   Share,
   Text,
   BackHandler,
@@ -599,6 +600,16 @@ export default function IndicBhashaTutor() {
               Profiles share this device. Anyone using the app can open them. No
               account or recordings.
             </Label>
+            <Action
+              title="Privacy policy"
+              go={() => {
+                const url =
+                  "https://nltsravi.github.io/indic-bhasha-tutor/privacy/";
+                void Linking.openURL(url).catch(() =>
+                  Alert.alert("Privacy policy", url),
+                );
+              }}
+            />
             <Action
               title="Share my progress"
               go={() =>
