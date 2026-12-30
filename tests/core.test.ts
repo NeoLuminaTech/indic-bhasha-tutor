@@ -90,7 +90,8 @@ test("local year boundary", () => {
   );
 });
 test("authored tiles preserve combining signs", () => {
-  assert.equal(tamil.lessons.length, 12);
+  assert.equal(tamil.lessons.length, 247);
+  assert.equal(tamil.lessons[0].kind, "word");
   assert.deepEqual(tamil.lessons[0].tiles, ["அ", "ம்", "மா"]);
   assert.throws(() =>
     schema.parse({
@@ -143,4 +144,32 @@ test("ink edits preserve prior paths and replay strokes in order", () => {
     [0, 1, 2].map((i) => fraction(1.25, i)),
     [1, 0.25, 0],
   );
+});
+
+test("every Tamil letter has a unique recognition prompt and the correct parts", () => {
+  const { lessons } = tamil;
+  const vowels = Array.from("அஆஇஈஉஊஎஏஐஒஓஔ");
+  const bases = Array.from("கஙசஞடணதநபமயரலவழளறன");
+  assert.equal(new Set(lessons.map((l) => l.latin)).size, 247);
+  assert.deepEqual(
+    lessons.slice(0, 31).map((l) => l.glyph),
+    [...vowels, ...bases.map((b) => b + "்"), "ஃ"],
+  );
+  const glyphs = new Map(lessons.map((l) => [l.glyph, l]));
+  for (const lesson of lessons.slice(0, 31)) {
+    assert.equal(lesson.kind, "word");
+    for (const tile of lesson.tiles) assert.ok(glyphs.has(tile), tile);
+  }
+  for (const base of bases) {
+    const row = "க கா கி கீ கு கூ கெ கே கை கொ கோ கௌ".split(" ");
+    row.forEach((model, i) => {
+      const lesson = glyphs.get(model.replace("க", base));
+      assert.ok(lesson?.kind === "compound");
+      assert.deepEqual(lesson.parts, [base + "்", vowels[i]]);
+      assert.equal(
+        lesson.latin,
+        glyphs.get(base + "்")!.latin + glyphs.get(vowels[i])!.latin,
+      );
+    });
+  }
 });

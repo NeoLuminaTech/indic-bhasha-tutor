@@ -19,7 +19,7 @@ import i18n from "i18next";
 import { Action, Label, Card, Bird, usePalette } from "../src/ui";
 import { initialPack as content } from "../language-packs";
 import { remember, save, type Attempt } from "../src/db";
-import { mastery, localDay, streak } from "../src/engine";
+import { localDay, streak } from "../src/engine";
 import { olineri } from "../src/olineri";
 import { Quiz, type Skill } from "../src/Quiz";
 import { Pad } from "../src/Pad";
@@ -60,6 +60,7 @@ void i18n.init({
 type Profile = { id: string; name: string; goal: number; ui: string };
 const pack = content.locale + "@" + content.version;
 const lessons = content.lessons;
+const groups = [...new Set(lessons.map((x) => x.group))];
 export default function IndicBhashaTutor() {
   const db = useSQLiteContext();
   const { page, go } = useRoute();
@@ -72,6 +73,7 @@ export default function IndicBhashaTutor() {
   const [lang, language] = useState("en");
   const [index, focus] = useState(0);
   const [skill, mode] = useState<Skill>("recognize");
+  const [group, setGroup] = useState(groups[0]);
   const [query, search] = useState("");
   const [profiles, rows, points, stars] = useMemo(
     () =>
@@ -108,13 +110,14 @@ export default function IndicBhashaTutor() {
     fontSize: 18,
   };
   const l = lessons[index];
-  const progress = lessons.map(({ glyph }, i) => ({
-    i,
-    ...mastery(rows, glyph, "recognize"),
-  }));
+  const compound = l.kind === "compound";
+  const daily = Math.floor(Date.now() / 86400000) % lessons.length;
   const { review, completed, recommended, steps } = journey(
     rows,
     lessons.map((l) => l.glyph),
+  );
+  const progress = steps.map((step) =>
+    step.skills.find((s) => s.skill === "recognize")!,
   );
   const current = recommended?.i ?? 0;
   const pending =
@@ -137,6 +140,7 @@ export default function IndicBhashaTutor() {
       .reduce((sum, r) => sum + r.seconds, 0) / 60;
   function open(i: number, p: Page = "Lesson") {
     if (p !== "Quiz") remember(db, selected, pack, lessons[i].glyph, p);
+    setGroup(lessons[i].group);
     focus(i);
     go(p);
   }
@@ -148,6 +152,7 @@ export default function IndicBhashaTutor() {
   function enter(id: string) {
     select(id);
     search("");
+    setGroup(groups[0]);
     focus(0);
     go("Home");
   }
@@ -188,6 +193,24 @@ export default function IndicBhashaTutor() {
     return () => listener.remove();
   }, [page]);
   function library(saved = false) {
+    const term = query.trim().normalize("NFC").toLowerCase();
+    const matches = lessons
+      .map((x, i) => ({ x, i }))
+      .filter(({ x }) => {
+        if (saved && !stars.includes(x.glyph)) return false;
+        if (!term) return saved || x.group === group;
+        return [
+          x.glyph,
+          x.latin,
+          ...(x.kind === "word" ? [x.word, x.meaning] : x.parts),
+        ].some((v) => v.toLowerCase().includes(term));
+      })
+      .sort(
+        (a, b) =>
+          Number([b.x.glyph, b.x.latin].includes(term)) -
+          Number([a.x.glyph, a.x.latin].includes(term)),
+      );
+
     return (
       <>
         <TextInput
@@ -198,26 +221,51 @@ export default function IndicBhashaTutor() {
           value={query}
           onChangeText={search}
         />
-        {lessons.map((x, i) =>
-          (!saved || stars.includes(x.glyph)) &&
-          [x.word, x.glyph, x.latin, x.meaning].some((v) =>
-            v.toLowerCase().includes(query.trim().toLowerCase()),
-          ) ? (
-            <Action
-              key={i}
-              title={
-                x.glyph +
-                "   " +
-                x.picture +
-                "  " +
-                x.word +
-                "   ·   " +
-                progress[i].state
-              }
-              go={() => open(i)}
-            />
-          ) : null,
+        {!saved && !query.trim() && (
+          <>
+            <Label>12 vowels · 18 consonants · 1 aytham</Label>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+              {groups.slice(0, 3).map((g) => (
+                <Action
+                  key={g}
+                  title={g}
+                  primary={g === group}
+                  go={() => setGroup(g)}
+                />
+              ))}
+            </View>
+            <Label>216 compounds · Choose a consonant</Label>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+              {groups.slice(3).map((g) => (
+                <Action
+                  key={g}
+                  title={g.split(" ")[0]}
+                  primary={g === group}
+                  go={() => setGroup(g)}
+                />
+              ))}
+            </View>
+            <Label size={24}>{group}</Label>
+          </>
         )}
+        {matches.length === 0 && <Label>No matching letters</Label>}
+        {matches.map(({ x, i }) => (
+          <Action
+            key={i}
+            title={
+              x.glyph +
+              " · " +
+              x.latin +
+              "   " +
+              (x.kind === "word"
+                ? x.picture + " " + x.word
+                : x.parts.join(" + ")) +
+              "   ·   " +
+              (!steps[i].next ? "✓ Complete" : progress[i].state)
+            }
+            go={() => open(i)}
+          />
+        ))}
       </>
     );
   }
@@ -230,7 +278,7 @@ export default function IndicBhashaTutor() {
             <Label center size={36}>
               Indic Bhasha Tutor
             </Label>
-            <Label center>Discover Tamil, one vowel at a time.</Label>
+            <Label center>Discover Tamil, one letter at a time.</Label>
             {profiles.map((p) => (
               <Action
                 key={p.id}
@@ -319,7 +367,7 @@ export default function IndicBhashaTutor() {
             <Card>
               <Label size={34}>அ தமிழ்</Label>
               <Label>Tamil · Installed offline</Label>
-              <Label>12 vowels · Reading, writing and spelling</Label>
+              <Label>247 letters · Reading, writing and spelling</Label>
             </Card>
             <Label size={24}>Daily quiz goal</Label>
             {[5, 10, 15].map((g) => (
@@ -350,13 +398,13 @@ export default function IndicBhashaTutor() {
             <Label size={30}>Hello, {profile?.name}</Label>
             <Label>
               {completed === lessons.length
-                ? "★ Vowel garden complete!"
+                ? "★ Letter garden complete!"
                 : completed + " of " + lessons.length + " lessons complete"}
             </Label>
             <Card>
               <Bird />
               <Label center size={28}>
-                {lessons[resume].glyph} · Vowel garden
+                {lessons[resume].glyph} · Letter garden
               </Label>
               <Action
                 primary
@@ -396,11 +444,8 @@ export default function IndicBhashaTutor() {
               />
             </View>
             <Action
-              title={
-                "Daily spelling · " +
-                lessons[new Date().getDate() % lessons.length].picture
-              }
-              go={() => quiz("spell", new Date().getDate() % lessons.length)}
+              title={"Daily puzzle · " + lessons[daily].glyph}
+              go={() => quiz("spell", daily)}
             />
             <Action
               title={"Review · " + review.length + " due"}
@@ -411,7 +456,7 @@ export default function IndicBhashaTutor() {
       case "Learn":
         return (
           <>
-            <Label size={28}>Vowel garden</Label>
+            <Label size={28}>Letter garden</Label>
             {library()}
           </>
         );
@@ -420,28 +465,38 @@ export default function IndicBhashaTutor() {
           <>
             <Card>
               <Label center>
-                Vowel {index + 1} of {lessons.length} · {progress[index].state}
+                Letter {index + 1} of {lessons.length} · {progress[index].state}
               </Label>
               <Label center size={92}>
                 {l.glyph}
               </Label>
               <Label center size={28}>
-                {l.latin} · {l.picture} {l.word}
+                {l.latin} ·{" "}
+                {compound ? l.parts.join(" + ") : l.picture + " " + l.word}
               </Label>
-              <Label center>{l.meaning}</Label>
+              <Label center>{compound ? "Consonant + vowel" : l.meaning}</Label>
+              <Label center>{l.group}</Label>
             </Card>
             <Action
               primary
-              title="Find the vowel"
+              title="Find the letter"
               go={() => quiz("recognize")}
             />
             <Label>
               {steps[index].next
-                ? "Recognize twice, match the meaning and spell the word."
+                ? compound
+                  ? "Recognize twice, match the parts and build the letter."
+                  : "Recognize twice, match the meaning and spell the word."
                 : "✓ Lesson complete"}
             </Label>
-            <Action title="Match the meaning" go={() => quiz("meaning")} />
-            <Action title="Build the word" go={() => quiz("spell")} />
+            <Action
+              title={compound ? "Match the parts" : "Match the meaning"}
+              go={() => quiz("meaning")}
+            />
+            <Action
+              title={compound ? "Build the letter" : "Build the word"}
+              go={() => quiz("spell")}
+            />
             <Action title="Write" go={() => open(index, "Write")} />
             <Action
               title={stars.includes(l.glyph) ? "Remove bookmark" : "Bookmark"}
@@ -458,7 +513,7 @@ export default function IndicBhashaTutor() {
               }}
             />
             <Action
-              title="Next vowel →"
+              title="Next letter →"
               go={() => open((index + 1) % lessons.length)}
             />
           </>
@@ -509,7 +564,7 @@ export default function IndicBhashaTutor() {
               title={"Write " + lessons[current].glyph}
               go={() => open(current, "Write")}
             />
-            <Action title="Review vowels" go={() => go("Review")} />
+            <Action title="Review letters" go={() => go("Review")} />
             <Action title="Choose another letter" go={() => go("Learn")} />
             <Label>Reference recordings unavailable.</Label>
             {!status.available && (
@@ -523,7 +578,7 @@ export default function IndicBhashaTutor() {
           <>
             <Label size={28}>Due for review</Label>
             {!review.length && (
-              <Label>All caught up. You can still practice any vowel.</Label>
+              <Label>All caught up. You can still practice any letter.</Label>
             )}
             {review.map((p) => (
               <Action
@@ -532,7 +587,7 @@ export default function IndicBhashaTutor() {
                 go={() => quiz(p.skill, p.i)}
               />
             ))}
-            <Action title="All vowels" go={() => go("Learn")} />
+            <Action title="All letters" go={() => go("Learn")} />
           </>
         );
       case "Games":
@@ -544,7 +599,11 @@ export default function IndicBhashaTutor() {
               <Action
                 key={s}
                 title={
-                  ["Find the vowel", "Word puzzle", "Match the meaning"][i]
+                  [
+                    "Find the letter",
+                    "Build a word or letter",
+                    "Match meanings or parts",
+                  ][i]
                 }
                 go={() => quiz(s, Math.floor(Math.random() * lessons.length))}
               />
@@ -555,7 +614,7 @@ export default function IndicBhashaTutor() {
         return stars.length ? (
           library(true)
         ) : (
-          <Label>Bookmark a vowel to see it here.</Label>
+          <Label>Bookmark a letter to see it here.</Label>
         );
       case "Profile":
         return (
@@ -568,11 +627,11 @@ export default function IndicBhashaTutor() {
               <Label>
                 {progress.filter((p) => p.count >= 5).length} mastered ·{" "}
                 {
-                  lessons.filter(
-                    (x) => mastery(rows, x.glyph, "spell").count > 0,
+                  steps.filter((step) =>
+                    step.skills.some((s) => s.skill === "spell" && s.count > 0),
                   ).length
                 }{" "}
-                words spelled
+                words or letters built
               </Label>
               <Label>
                 {points >= 100
@@ -586,6 +645,7 @@ export default function IndicBhashaTutor() {
               title="Bookmarks"
               go={() => {
                 search("");
+                setGroup(groups[0]);
                 go("Saved");
               }}
             />
@@ -662,7 +722,7 @@ export default function IndicBhashaTutor() {
         }}
       >
         {back[page] && <Action title="‹ Back" go={() => go(back[page]!)} />}
-        <Label>தமிழ் / Tamil · Internal preview</Label>
+        <Label>தமிழ் / Tamil</Label>
         {screen()}
       </ScrollView>
       {profile && (
@@ -674,6 +734,7 @@ export default function IndicBhashaTutor() {
               key={tab}
               onPress={() => {
                 search("");
+                setGroup(groups[0]);
                 go(tab);
               }}
               style={{ flex: 1, paddingVertical: 12, minHeight: 56 }}

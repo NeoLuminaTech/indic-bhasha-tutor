@@ -20,7 +20,7 @@ The last two commands generate native projects and launch custom development bui
 
 1. Core audit and initial CI implemented. The [audit and architecture](docs/architecture.md) explain why speech remains unavailable. Store requirements must be checked again at submission.
 2. Partial UI foundation includes a Skia bird, five tabs, local profiles, starting activity, daily goals, light and dark palette and English or Tamil tab names. Explanations remain English. Tamil is the only bundled language.
-3. The Tamil slice contains 12 draft vowel lessons, guided copying and blank writing, word building, meaning and vowel quizzes, search and bookmarks. The last unfinished activity reopens from its start. Unsubmitted tiles and ink are transient.
+3. The draft Tamil curriculum covers 247 letters. The 12 vowels, 18 consonants and aytham use word examples. The 216 compounds use consonant and vowel matching and assembly. Every lesson supports recognition, guided copying, blank writing, search and bookmarks. The last unfinished activity reopens from its start. Unsubmitted tiles and ink are transient.
 4. Partial learning engine includes local dates, quiz time, streaks, scheduled reviews, cumulative badges and transactionally unique XP. Further stages depend on validating the Tamil experience.
 
 See the [product requirements](docs/product.md) for the complete roadmap and inventory. [Operations and acceptance](docs/release.md) distinguish current capabilities from outstanding work. [CycloneDX SBOM](docs/sbom.json) covers npm dependencies on the build host.

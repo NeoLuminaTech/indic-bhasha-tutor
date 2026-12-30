@@ -85,6 +85,8 @@ export function Pad({ glyph }: { glyph: string }) {
       >
         <Text
           pointerEvents="none"
+          numberOfLines={1}
+          adjustsFontSizeToFit
           style={{ textAlign: "center", color: "#d4dcf5", fontSize: 155 }}
         >
           {guide ? glyph : ""}

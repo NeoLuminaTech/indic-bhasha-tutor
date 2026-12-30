@@ -64,9 +64,19 @@ export function shuffle<T>(values: T[]) {
 }
 export const criteria = { recognize: 2, meaning: 1, spell: 1 } as const;
 export function journey(rows: Attempt[], glyphs: string[], now = Date.now()) {
+  const byItem = new Map<string, Attempt[]>();
+  for (const row of rows) {
+    const history = byItem.get(row.item);
+    if (history) history.push(row);
+    else byItem.set(row.item, [row]);
+  }
   const steps = glyphs.map((item, i) => {
     const skills = (Object.keys(criteria) as (keyof typeof criteria)[]).map(
-      (skill) => ({ i, skill, ...mastery(rows, item, skill, now) }),
+      (skill) => ({
+        i,
+        skill,
+        ...mastery(byItem.get(item) ?? [], item, skill, now),
+      }),
     );
     return { i, skills, next: skills.find((s) => s.count < criteria[s.skill]) };
   });
